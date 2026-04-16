@@ -265,7 +265,10 @@ async def generic_exception_handler(_request: Request, exc: Exception) -> JSONRe
 
 @app.get("/", response_class=HTMLResponse)
 async def index(request: Request) -> HTMLResponse:
-    return templates.TemplateResponse("index.html", {"request": request})
+    try:
+        return templates.TemplateResponse(request=request, name="index.html", context={})
+    except TypeError:
+        return templates.TemplateResponse("index.html", {"request": request})
 
 
 @app.get("/api/health")
